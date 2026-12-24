@@ -1,88 +1,309 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Shorts Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Shorts Studio PRO</title>
 <style>
+:root{--bg:#090b12;--panel:#131725;--line:#282e42;--purple:#9875ff;--text:#f3f3fa;--muted:#969db2}
 *{box-sizing:border-box}
-body{margin:0;background:#10111b;color:#fff;font-family:Arial,sans-serif;padding:22px}
-h1{color:#a78bfa}
-p{color:#aaa;line-height:1.5}
-.container{max-width:750px;margin:auto}
-textarea{width:100%;height:180px;background:#1c1d2b;color:white;border:1px solid #444;border-radius:12px;padding:15px;font-size:16px}
-button{background:#8b5cf6;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;margin:10px 5px 10px 0}
-.scene{background:#1c1d2b;border:1px solid #38394b;border-radius:12px;padding:15px;margin:12px 0}
-.scene h3{color:#c4b5fd}
-.small{color:#aaa;font-size:13px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:23px 18px;border-bottom:1px solid var(--line);background:#101321}
+header h1{margin:0;color:#b69aff;font-size:25px}
+header p{color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:17px}
+h2{font-size:17px;margin-top:0}
+h3{font-size:15px;color:#c2aaff}
+label{display:block;color:#c6c9d7;font-size:13px;margin:13px 0 7px}
+input,textarea,select{width:100%;background:#0b0e18;border:1px solid #353c53;border-radius:9px;padding:12px;color:white;font-size:14px}
+textarea{min-height:115px;resize:vertical}
+button{background:var(--purple);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;margin:7px 5px 0 0;cursor:pointer}
+button.secondary{background:#252c40}
+button:active{opacity:.7}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scene{border:1px solid #363d55;border-radius:12px;padding:15px;margin:12px 0;background:#0d111e}
+.scene p{font-size:14px;line-height:1.6;color:#c5cada}
+.tag{display:inline-block;background:#292343;color:#c9b8ff;border-radius:20px;padding:5px 9px;font-size:11px;margin:3px}
+.muted{color:var(--muted);font-size:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7d9eb;font-size:12px;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.hidden{display:none}
+footer{text-align:center;color:#737b91;font-size:12px;padding:25px}
+@media(max-width:500px){.row{grid-template-columns:1fr}main{padding:12px}}
 </style>
 </head>
 <body>
-<div class="container">
-<h1>🎬 AI Shorts Studio</h1>
-<p>Turn your story into a scene-by-scene video production plan.</p>
+<header>
+<h1>◈ AI SHORTS STUDIO</h1>
+<p>Story development · Character DNA · Cinematic storyboard</p>
+</header>
 
-<h3>Enter Your Story</h3>
-<textarea id="script" placeholder="Paste your video script here..."></textarea>
-<br>
-<button onclick="generate()">Generate Storyboard</button>
-<button onclick="downloadPlan()">Export Plan</button>
-<div id="output"></div>
+<main>
+<section class="panel">
+<h2>01 / PROJECT SETTINGS</h2>
+<label>Project title</label>
+<input id="title" placeholder="The Unknown">
+<div class="row">
+<div>
+<label>Visual style</label>
+<select id="style">
+<option>2D Anime Cinematic</option>
+<option>3D Pixar Inspired</option>
+<option>Dark Comic Book</option>
+<option>Photorealistic Cinema</option>
+<option>3D Stylized Animation</option>
+</select>
 </div>
+<div>
+<label>Video format</label>
+<select id="format">
+<option>Vertical 9:16</option>
+<option>Horizontal 16:9</option>
+<option>Square 1:1</option>
+</select>
+</div>
+</div>
+<label>Story / Script</label>
+<textarea id="script" placeholder="Write your complete story here..."></textarea>
+</section>
+
+<section class="panel">
+<h2>02 / CHARACTER DNA</h2>
+<p class="muted">Define your characters once. Their descriptions will be reused in every scene.</p>
+<label>Character name</label>
+<input id="charName" placeholder="Example: Arin">
+<label>Appearance and clothing</label>
+<textarea id="charLook" placeholder="Age, hairstyle, face, outfit, body type, accessories..."></textarea>
+<label>Personality</label>
+<input id="charPersonality" placeholder="Brave, mysterious, emotional...">
+<button onclick="addCharacter()">+ Add Character</button>
+<div id="characters"></div>
+</section>
+
+<section class="panel">
+<h2>03 / CINEMATIC DIRECTION</h2>
+<div class="row">
+<div>
+<label>Camera movement</label>
+<select id="camera">
+<option>Automatic selection</option>
+<option>Slow cinematic push-in</option>
+<option>Dynamic tracking shot</option>
+<option>Orbit camera movement</option>
+<option>Handheld movement</option>
+<option>Static locked camera</option>
+<option>Crane and aerial movement</option>
+</select>
+</div>
+<div>
+<label>Lighting</label>
+<select id="lighting">
+<option>Automatic selection</option>
+<option>Moody cinematic lighting</option>
+<option>Golden hour lighting</option>
+<option>Neon night lighting</option>
+<option>Soft natural lighting</option>
+<option>Dramatic backlighting</option>
+</select>
+</div>
+</div>
+<label>Additional creative direction</label>
+<input id="direction" placeholder="Example: Emotional, dark, intense atmosphere">
+</section>
+
+<section class="panel">
+<h2>04 / GENERATE STORYBOARD</h2>
+<p class="muted">Convert your script into individual cinematic scenes.</p>
+<button onclick="generate()">Generate Scenes ↗</button>
+<button class="secondary" onclick="clearAll()">Reset</button>
+<div id="status" class="muted"></div>
+<div id="output"></div>
+<div id="exports" class="hidden">
+<button onclick="exportJSON()">Export JSON</button>
+<button class="secondary" onclick="copyAll()">Copy All Prompts</button>
+</div>
+</section>
+</main>
+
+<footer>AI SHORTS STUDIO PRO · INDEPENDENT OPEN-SOURCE PROJECT</footer>
 
 <script>
+let characters=[];
 let scenes=[];
 
-const shots=[
+const cameras=[
 "Wide cinematic establishing shot",
 "Medium character shot",
-"Close-up emotional shot",
-"Dynamic tracking camera",
+"Extreme close-up",
 "Low-angle dramatic shot",
-"Over-the-shoulder shot"
+"Over-the-shoulder shot",
+"Dynamic tracking shot",
+"Top-down cinematic shot"
 ];
 
-function generate(){
-const input=document.getElementById("script").value.trim();
-if(!input){alert("Please enter a script first.");return;}
-
-const parts=input.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
-scenes=parts.map(s=>s.trim()).filter(Boolean);
-
-const output=document.getElementById("output");
-output.innerHTML="<h2>🎥 Your Storyboard</h2>";
-
-scenes.forEach((s,i)=>{
-const shot=shots[i%shots.length];
-output.innerHTML+=`
-<div class="scene">
-<h3>Scene ${i+1}</h3>
-<p>${escapeHTML(s)}</p>
-<p><b>Camera:</b> ${shot}</p>
-<p><b>Visual direction:</b> Illustrate the action and emotion described in this scene.</p>
-<p class="small">Scene duration: 3–5 seconds (suggested)</p>
-</div>`;
-});
-}
+const lights=[
+"Moody cinematic lighting",
+"Soft directional lighting",
+"Dramatic backlighting",
+"High contrast atmospheric lighting",
+"Natural environmental lighting"
+];
 
 function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({
+return String(s).replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",
 '"':"&quot;","'":"&#39;"
 }[c]));
 }
 
-function downloadPlan(){
-if(!scenes.length){alert("Generate a storyboard first.");return;}
-const text=scenes.map((s,i)=>
-`SCENE ${i+1}\n${s}\nCamera: ${shots[i%shots.length]}\n`
-).join("\n");
-const blob=new Blob([text],{type:"text/plain"});
+function addCharacter(){
+let name=document.getElementById("charName").value.trim();
+let look=document.getElementById("charLook").value.trim();
+let personality=document.getElementById("charPersonality").value.trim();
+
+if(!name||!look){
+alert("Enter character name and appearance.");
+return;
+}
+
+characters.push({name,look,personality});
+renderCharacters();
+
+document.getElementById("charName").value="";
+document.getElementById("charLook").value="";
+document.getElementById("charPersonality").value="";
+}
+
+function renderCharacters(){
+document.getElementById("characters").innerHTML=
+characters.map((c,i)=>`
+<div class="scene">
+<h3>${escapeHTML(c.name)}</h3>
+<p>${escapeHTML(c.look)}</p>
+<p class="muted">${escapeHTML(c.personality)}</p>
+<button class="secondary" onclick="removeCharacter(${i})">Remove</button>
+</div>`).join("");
+}
+
+function removeCharacter(i){
+characters.splice(i,1);
+renderCharacters();
+}
+
+function generate(){
+const script=document.getElementById("script").value.trim();
+if(!script){
+alert("Please enter a story first.");
+return;
+}
+
+let parts=script.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
+parts=parts.map(x=>x.trim()).filter(Boolean);
+
+if(!parts.length)return;
+
+const style=document.getElementById("style").value;
+const format=document.getElementById("format").value;
+const direction=document.getElementById("direction").value;
+const selectedCamera=document.getElementById("camera").value;
+const selectedLight=document.getElementById("lighting").value;
+
+scenes=parts.map((story,i)=>{
+let camera=selectedCamera==="Automatic selection"?
+cameras[i%cameras.length]:selectedCamera;
+
+let light=selectedLight==="Automatic selection"?
+lights[i%lights.length]:selectedLight;
+
+let prompt=[
+style+" visual style",
+"Scene action: "+story,
+"Characters: "+(characters.length?
+characters.map(c=>c.name+": "+c.look+
+(c.personality?", personality: "+c.personality:"")).join("; "):
+"No predefined character profile"),
+"Camera: "+camera,
+"Lighting: "+light,
+"Atmosphere: "+(direction||"Cinematic and immersive"),
+"Aspect ratio: "+format,
+"Maintain character design, facial features, clothing and accessories consistently.",
+"Professional composition, detailed environment, clear visual storytelling."
+].join(" ");
+
+return {
+number:i+1,
+story,
+camera,
+lighting:light,
+prompt,
+duration:5
+};
+});
+
+renderScenes();
+document.getElementById("status").textContent=
+scenes.length+" scenes generated successfully.";
+document.getElementById("exports").classList.remove("hidden");
+}
+
+function renderScenes(){
+document.getElementById("output").innerHTML=
+"<h3>YOUR CINEMATIC STORYBOARD</h3>"+
+scenes.map((s,i)=>`
+<div class="scene">
+<span class="tag">SCENE ${s.number}</span>
+<span class="tag">5 SEC SUGGESTED</span>
+<p><b>Story action</b><br>${escapeHTML(s.story)}</p>
+<p><b>Camera direction</b><br>${escapeHTML(s.camera)}</p>
+<p><b>Lighting</b><br>${escapeHTML(s.lighting)}</p>
+<p><b>Image generation prompt</b></p>
+<pre id="prompt${i}">${escapeHTML(s.prompt)}</pre>
+<button onclick="copyPrompt(${i})">Copy Prompt</button>
+</div>`).join("");
+}
+
+async function copyPrompt(i){
+await navigator.clipboard.writeText(scenes[i].prompt);
+document.getElementById("status").textContent="Prompt copied!";
+}
+
+async function copyAll(){
+await navigator.clipboard.writeText(
+scenes.map(s=>"SCENE "+s.number+"\n"+s.prompt).join("\n\n")
+);
+document.getElementById("status").textContent="All prompts copied!";
+}
+
+function exportJSON(){
+const data={
+project:document.getElementById("title").value||"Untitled",
+format:document.getElementById("format").value,
+style:document.getElementById("style").value,
+characters,
+scenes
+};
+
+const blob=new Blob([JSON.stringify(data,null,2)],{
+type:"application/json"
+});
 const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
-a.href=url;a.download="storyboard.txt";a.click();
+a.href=url;
+a.download="AI-Shorts-Storyboard.json";
+a.click();
 URL.revokeObjectURL(url);
+}
+
+function clearAll(){
+if(!confirm("Clear the current project?"))return;
+scenes=[];
+characters=[];
+document.getElementById("script").value="";
+document.getElementById("output").innerHTML="";
+document.getElementById("characters").innerHTML="";
+document.getElementById("exports").classList.add("hidden");
+document.getElementById("status").textContent="";
 }
 </script>
 </body>
